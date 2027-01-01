@@ -1,0 +1,994 @@
+{
+ "results": [
+  {
+   "id": 1,
+   "question": "İstanbul'da kaç müşterimiz var?",
+   "type": "sql",
+   "reference": [
+    "185"
+   ],
+   "answer": "İstanbul'da 185 müşterimiz bulunmaktadır.",
+   "sql": [
+    "SELECT\n  COUNT(*) AS musteri_sayisi\nFROM musteriler\nWHERE\n  sehir = 'İstanbul'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 6.1,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 2,
+   "question": "Kaç aktif vadeli hesap var?",
+   "type": "sql",
+   "reference": [
+    "145"
+   ],
+   "answer": "Bankada toplam 145 aktif vadeli hesap bulunmaktadır.",
+   "sql": [
+    "SELECT\n  COUNT(*) AS aktif_vadeli_hesap_sayisi\nFROM hesaplar\nWHERE\n  hesap_turu = 'Vadeli' AND durum = 'Aktif'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 4.7,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 3,
+   "question": "Bu ay yapılan toplam kart harcaması ne kadar?",
+   "type": "sql",
+   "reference": [
+    "7107083.40"
+   ],
+   "answer": "Bu ay yapılan toplam kart harcaması 7.107.083,40 TL'dir.",
+   "sql": [
+    "SELECT\n  para_birimi,\n  SUM(tutar) AS toplam_tutar\nFROM islemler\nWHERE\n  islem_turu = 'Kart harcaması'\n  AND durum = 'Başarılı'\n  AND islem_zamani >= '2026-12-01'\n  AND islem_zamani < '2027-01-01'\nGROUP BY\n  para_birimi\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.3,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 4,
+   "question": "Ekim 2026'da kartla en çok hangi kategoride harcama yapıldı?",
+   "type": "sql",
+   "reference": [
+    "Market"
+   ],
+   "answer": "Ekim 2026'da kartla en çok harcama yapılan kategori 1.290.028,56 TL ile Market oldu.",
+   "sql": [
+    "SELECT\n  i.kategori,\n  SUM(i.tutar) AS toplam_tutar\nFROM islemler AS i\nWHERE\n  i.islem_turu = 'Kart harcaması'\n  AND i.durum = 'Başarılı'\n  AND i.islem_zamani >= '2026-10-01'\n  AND i.islem_zamani < '2026-11-01'\nGROUP BY\n  i.kategori\nORDER BY\n  toplam_tutar DESC\nLIMIT 5"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 6.0,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 5,
+   "question": "2026 yılında kaç işlem başarısız oldu?",
+   "type": "sql",
+   "reference": [
+    "1746"
+   ],
+   "answer": "2026 yılında toplam 1.746 işlem başarısız oldu.",
+   "sql": [
+    "SELECT\n  COUNT(*) AS basarisiz_islem_sayisi\nFROM islemler\nWHERE\n  durum = 'Başarısız'\n  AND islem_zamani >= '2026-01-01'\n  AND islem_zamani < '2027-01-01'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 4.7,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 6,
+   "question": "Döviz hesaplarında toplam ne kadar para var?",
+   "type": "sql",
+   "reference": [
+    "54903.78",
+    "44151.65"
+   ],
+   "answer": "Aktif döviz hesaplarında toplam 54.903,78 dolar ve 44.151,65 avro bulunmaktadır.",
+   "sql": [
+    "SELECT\n  para_birimi,\n  SUM(bakiye) AS toplam_bakiye\nFROM hesaplar\nWHERE\n  hesap_turu = 'Döviz' AND durum = 'Aktif'\nGROUP BY\n  para_birimi\nORDER BY\n  toplam_bakiye DESC\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 5.6,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 7,
+   "question": "Müşterilerin segmentlere göre dağılımı nasıl?",
+   "type": "sql",
+   "reference": [
+    "325",
+    "83",
+    "92"
+   ],
+   "answer": "Müşterilerin segmentlere göre dağılımı 325 Standart, 92 Genç ve 83 Premium müşteriden oluşmaktadır.",
+   "sql": [
+    "SELECT\n  segment,\n  COUNT(*) AS musteri_sayisi\nFROM musteriler\nGROUP BY\n  segment\nORDER BY\n  musteri_sayisi DESC\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.8,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 8,
+   "question": "İstanbul dışında en çok müşterimiz hangi şehirde ve kaç kişi?",
+   "type": "sql",
+   "reference": [
+    "Ankara",
+    "68"
+   ],
+   "answer": "İstanbul dışında en çok müşterimiz 68 kişiyle Ankara'da bulunmaktadır.",
+   "sql": [
+    "SELECT\n  sehir,\n  COUNT(*) AS musteri_sayisi\nFROM musteriler\nWHERE\n  sehir <> 'İstanbul'\nGROUP BY\n  sehir\nORDER BY\n  musteri_sayisi DESC\nLIMIT 5"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 1.8,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 9,
+   "question": "Bütün kredi kartlarının ortalama limiti ne kadar?",
+   "type": "sql",
+   "reference": [
+    "98477.27"
+   ],
+   "answer": "Bütün aktif ve bloke kredi kartlarının ortalama limiti 98.477,27 TL'dir.",
+   "sql": [
+    "SELECT\n  AVG(kart_limiti) AS ortalama_limit\nFROM kartlar\nWHERE\n  kart_turu = 'Kredi Kartı' AND durum <> 'İptal'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.2,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 10,
+   "question": "Bütün kredi kartlarının toplam borcu ne kadar?",
+   "type": "sql",
+   "reference": [
+    "1660926.73"
+   ],
+   "answer": "Bütün aktif kredi kartlarının toplam borcu 1.634.063,61 TL'dir.",
+   "sql": [
+    "SELECT\n  SUM(guncel_borc) AS toplam_borc\nFROM kartlar\nWHERE\n  kart_turu = 'Kredi Kartı' AND durum = 'Aktif'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 4.2,
+   "correct": false,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 11,
+   "question": "2026'da müşteriler kendi hesapları arasında toplam kaç TL aktardı?",
+   "type": "sql",
+   "reference": [
+    "8692700.00"
+   ],
+   "answer": "2026'da müşteriler kendi hesapları arasında toplam 8.692.700,00 TL aktardı.",
+   "sql": [
+    "SELECT\n  SUM(tutar) AS toplam_tutar\nFROM islemler\nWHERE\n  islem_turu = 'Hesaplar arası transfer'\n  AND yon = 'Çıkış'\n  AND para_birimi = 'TRY'\n  AND durum = 'Başarılı'\n  AND islem_zamani >= '2026-01-01'\n  AND islem_zamani < '2027-01-01'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.3,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 12,
+   "question": "Temmuz 2026'da seyahat kategorisinde kaç kart harcaması yapıldı?",
+   "type": "sql",
+   "reference": [
+    "203"
+   ],
+   "answer": "Temmuz 2026'da seyahat kategorisinde toplam 203 kart harcaması yapıldı.",
+   "sql": [
+    "SELECT\n  COUNT(*) AS harcama_sayisi\nFROM islemler\nWHERE\n  islem_turu = 'Kart harcaması'\n  AND kategori = 'Seyahat'\n  AND durum = 'Başarılı'\n  AND islem_zamani >= '2026-07-01'\n  AND islem_zamani < '2026-08-01'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.9,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 13,
+   "question": "Vadesiz hesabında en çok para olan müşterinin adı soyadı ne?",
+   "type": "sql",
+   "reference": [
+    "Mustafa",
+    "Turan"
+   ],
+   "answer": "Vadesiz hesabında en çok para olan müşteri Mustafa Turan'dır.",
+   "sql": [
+    "SELECT\n  m.ad,\n  m.soyad,\n  h.bakiye\nFROM hesaplar AS h\nJOIN musteriler AS m\n  ON m.musteri_id = h.musteri_id\nWHERE\n  h.hesap_turu = 'Vadesiz' AND h.durum = 'Aktif'\nORDER BY\n  h.bakiye DESC\nLIMIT 5"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 3.7,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 14,
+   "question": "2026'da en çok yeni müşteri hangi ayda geldi, kaç kişi?",
+   "type": "sql",
+   "reference": [
+    "Mayıs",
+    "33"
+   ],
+   "answer": "2026 yılında en çok yeni müşteri 33 kişiyle Mayıs ayında geldi.",
+   "sql": [
+    "SELECT\n  TO_CHAR(kayit_tarihi, 'YYYY-MM') AS ay,\n  COUNT(*) AS yeni_musteri_sayisi\nFROM musteriler\nWHERE\n  kayit_tarihi >= '2026-01-01' AND kayit_tarihi < '2027-01-01'\nGROUP BY\n  ay\nORDER BY\n  yeni_musteri_sayisi DESC\nLIMIT 5"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.1,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 15,
+   "question": "Müşterilerin yüzde kaçının kredi kartı var?",
+   "type": "sql",
+   "reference": [
+    "52.8000000000000000"
+   ],
+   "answer": "Müşterilerin yüzde 52,00'sinin aktif kredi kartı bulunmaktadır.",
+   "sql": [
+    "SELECT\n  ROUND(\n    CAST(100.0 * COUNT(DISTINCT k.musteri_id) / (\n      SELECT\n        COUNT(*)\n      FROM musteriler\n    ) AS DECIMAL),\n    2\n  ) AS yuzde\nFROM kartlar AS k\nWHERE\n  k.kart_turu = 'Kredi Kartı' AND k.durum = 'Aktif'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.0,
+   "correct": false,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 16,
+   "question": "Premium müşteriler bu ay kartla toplam ne kadar harcadı?",
+   "type": "sql",
+   "reference": [
+    "1879744.28"
+   ],
+   "answer": "Premium müşteriler bu ay kartla toplam 1.879.744,28 TL harcadı.",
+   "sql": [
+    "SELECT\n  k.para_birimi,\n  SUM(i.tutar) AS toplam_harcama\nFROM islemler AS i\nJOIN kartlar AS k\n  ON i.kart_id = k.kart_id\nJOIN musteriler AS m\n  ON k.musteri_id = m.musteri_id\nWHERE\n  m.segment = 'Premium'\n  AND i.islem_turu = 'Kart harcaması'\n  AND i.durum = 'Başarılı'\n  AND i.islem_zamani >= '2026-12-01'\n  AND i.islem_zamani < '2027-01-01'\nGROUP BY\n  k.para_birimi\nLIMIT 101",
+    "SELECT\n  i.para_birimi,\n  SUM(i.tutar) AS toplam_harcama\nFROM islemler AS i\nJOIN kartlar AS k\n  ON i.kart_id = k.kart_id\nJOIN musteriler AS m\n  ON k.musteri_id = m.musteri_id\nWHERE\n  m.segment = 'Premium'\n  AND i.islem_turu = 'Kart harcaması'\n  AND i.durum = 'Başarılı'\n  AND i.islem_zamani >= '2026-12-01'\n  AND i.islem_zamani < '2027-01-01'\nGROUP BY\n  i.para_birimi\nLIMIT 101"
+   ],
+   "sql_errors": [
+    "column k.para_birimi does not exist\nLINE 2:   k.para_birimi,\n          ^\nHINT:  Perhaps you meant to reference the column \"i.para_birimi\"."
+   ],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 5.6,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 17,
+   "question": "2026'da elektrik faturaları için toplam kaç TL ödendi?",
+   "type": "sql",
+   "reference": [
+    "1983034.64"
+   ],
+   "answer": "2026 yılında elektrik faturaları için toplam 1.983.034,64 TL ödenmiştir.",
+   "sql": [
+    "SELECT\n  SUM(tutar) AS toplam_tutar\nFROM islemler\nWHERE\n  islem_turu = 'Fatura ödemesi'\n  AND kategori = 'Elektrik'\n  AND para_birimi = 'TRY'\n  AND durum = 'Başarılı'\n  AND islem_zamani >= '2026-01-01'\n  AND islem_zamani < '2027-01-01'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.6,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 18,
+   "question": "Kart harcamaları bu ay geçen aya göre yüzde kaç değişti?",
+   "type": "sql",
+   "reference": [
+    "14.67182993807100085600"
+   ],
+   "answer": "Türk Lirası cinsinden kart harcamaları bu ay geçen aya göre yüzde 14,67 oranında azaldı.",
+   "sql": [
+    "SELECT\n  SUM(\n    CASE\n      WHEN islem_zamani >= '2026-12-01' AND islem_zamani < '2027-01-01'\n      THEN tutar\n      ELSE 0\n    END\n  ) AS bu_ay,\n  SUM(\n    CASE\n      WHEN islem_zamani >= '2026-11-01' AND islem_zamani < '2026-12-01'\n      THEN tutar\n      ELSE 0\n    END\n  ) AS gecen_ay\nFROM islemler\nWHERE\n  islem_turu = 'Kart harcaması' AND durum = 'Başarılı' AND para_birimi = 'TRY'\nLIMIT 101",
+    "SELECT\n  ROUND(\n    (\n      (\n        SUM(\n          CASE\n            WHEN islem_zamani >= '2026-12-01' AND islem_zamani < '2027-01-01'\n            THEN tutar\n            ELSE 0\n          END\n        ) - SUM(\n          CASE\n            WHEN islem_zamani >= '2026-11-01' AND islem_zamani < '2026-12-01'\n            THEN tutar\n            ELSE 0\n          END\n        )\n      ) / NULLIF(\n        SUM(\n          CASE\n            WHEN islem_zamani >= '2026-11-01' AND islem_zamani < '2026-12-01'\n            THEN tutar\n            ELSE 0\n          END\n        ),\n        0\n      )\n    ) * 100,\n    2\n  ) AS yuzde_degisim\nFROM islemler\nWHERE\n  islem_turu = 'Kart harcaması' AND durum = 'Başarılı' AND para_birimi = 'TRY'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 3.9,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 19,
+   "question": "Kredi kartı olmayan ve vadesiz hesabında 100.000 TL'den fazla parası olan kaç müşteri var?",
+   "type": "sql",
+   "reference": [
+    "64"
+   ],
+   "answer": "Kredi kartı olmayan ve vadesiz hesabında 100.000 TL'den fazla parası olan 64 müşteri bulunmaktadır.",
+   "sql": [
+    "SELECT\n  COUNT(DISTINCT m.musteri_id) AS musteri_sayisi\nFROM musteriler AS m\nJOIN hesaplar AS h\n  ON h.musteri_id = m.musteri_id\nWHERE\n  h.hesap_turu = 'Vadesiz'\n  AND h.para_birimi = 'TRY'\n  AND h.durum = 'Aktif'\n  AND h.bakiye > 100000\n  AND NOT EXISTS(\n    SELECT\n      1\n    FROM kartlar AS k\n    WHERE\n      k.musteri_id = m.musteri_id\n      AND k.kart_turu = 'Kredi Kartı'\n      AND k.durum IN ('Aktif', 'Bloke')\n  )\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.4,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 20,
+   "question": "Birden fazla müşteride geçen kaç farklı ad soyad var?",
+   "type": "sql",
+   "reference": [
+    "53"
+   ],
+   "answer": "Bankada birden fazla müşteride geçen 53 farklı ad soyad kombinasyonu bulunmaktadır.",
+   "sql": [
+    "SELECT\n  COUNT(*)\nFROM (\n  SELECT\n    ad,\n    soyad\n  FROM musteriler\n  GROUP BY\n    ad,\n    soyad\n  HAVING\n    COUNT(*) > 1\n) AS t\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.1,
+   "correct": true,
+   "right_tools": true,
+   "right_source": null
+  },
+  {
+   "id": 21,
+   "question": "Standart müşteri başka bankaya 20.000 TL gönderirse ne kadar ücret öder?",
+   "type": "document",
+   "reference": [],
+   "answer": "Standart müşterinin başka bankaya yapacağı 20.000 TL tutarındaki transfer için 10 TL ücret ödenir [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Ücret Tarifesi, sayfa 1, 3. Para transferi ücretleri"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 1.9,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 22,
+   "question": "Premium müşteriler kredi kartı yıllık ücreti ödüyor mu?",
+   "type": "document",
+   "reference": [],
+   "answer": "Premium müşteriler kredi kartı yıllık ücreti ödememektedir [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Ücret Tarifesi, sayfa 2, 5. Kart ücretleri"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.2,
+   "correct": false,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 23,
+   "question": "Almanya'da kartımla alışveriş yaparsam ek masraf çıkar mı, ne kadar?",
+   "type": "document",
+   "reference": [],
+   "answer": "Almanya'da kartınızla yapacağınız alışverişlerde işlem tutarının yüzde 2'si kadar yurt dışı işlem ücreti alınır [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Ücret Tarifesi, sayfa 2, 6. Döviz ve yurt dışı işlemleri"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.0,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 24,
+   "question": "Cüzdanımı çaldırdım, kartlarım için ne yapmam lazım?",
+   "type": "document",
+   "reference": [],
+   "answer": "Cüzdanınızı çaldırdığınızda kartlarınızı derhal mobil uygulamadaki Kartlarım bölümünden veya 7/24 hizmet veren çağrı merkezimizden kapatmanız gerekmektedir [1]. Kartınızı kapattıktan sonra yapılan harcamalardan sorumlu tutulmazsınız; bildirimden önceki 24 saat içinde gerçekleşen izinsiz harcamalarda ise yasal sorumluluğunuz en fazla 500 TL'dir [1]. Kayıp ve çalıntı durumunda yeni kart yenileme ücreti 250 TL olup, yeni kartınız 3 iş günü içinde adresinize gönderilir [1] [2].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Kart Koşulları, sayfa 1, 4. Kayıp ve çalıntı kart",
+    "Ücret Tarifesi, sayfa 2, 5. Kart ücretleri"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.3,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 25,
+   "question": "Kartımı yaklaştırıp PIN yazmadan en fazla ne kadar ödeyebilirim?",
+   "type": "document",
+   "reference": [],
+   "answer": "Kartınızı yaklaştırıp PIN yazmadan işlem başına en fazla 1.500 TL ödeyebilirsiniz [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Kart Koşulları, sayfa 1, 6. Temassız ödeme"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.1,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 26,
+   "question": "Kredi kartının son ödeme tarihi ayın kaçı?",
+   "type": "document",
+   "reference": [],
+   "answer": "Kredi kartının son ödeme tarihi her ayın 20'sidir [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Kart Koşulları, sayfa 2, 8. Hesap kesim ve son ödeme tarihi"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 1.9,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 27,
+   "question": "Market alışverişimi parça parça ödeyebilir miyim?",
+   "type": "document",
+   "reference": [],
+   "answer": "Market harcamaları bankamız kuralları gereği taksitlendirilememektedir [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Kart Koşulları, sayfa 2, 12. Taksitli alışveriş"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.2,
+   "correct": false,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 28,
+   "question": "İhtiyaç kredisinde en yüksek tutar ve en uzun vade nedir?",
+   "type": "document",
+   "reference": [],
+   "answer": "İhtiyaç kredisinde en yüksek tutar 250.000 TL ve en uzun vade 36 aydır [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Kredi Koşulları, sayfa 1, 3. Tutar ve vade sınırları"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.2,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 29,
+   "question": "Premium müşteri taşıt kredisini aylık yüzde kaç faizle kullanır?",
+   "type": "document",
+   "reference": [],
+   "answer": "Premium müşteri taşıt kredisini aylık yüzde 2,79 faizle kullanır [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Kredi Koşulları, sayfa 1, 4. Faiz oranları"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.7,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 30,
+   "question": "Kredi kullandıktan sonra kaç gün içinde vazgeçebilirim?",
+   "type": "document",
+   "reference": [],
+   "answer": "Krediyi kullandıktan sonra 14 gün içinde gerekçe göstermeden cayabilirsiniz [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Kredi Koşulları, sayfa 2, 11. Cayma hakkı"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 1.7,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 31,
+   "question": "Kredimin bitmesine 18 ay var. Erken kapatırsam ücret öder miyim, ne kadar?",
+   "type": "document",
+   "reference": [],
+   "answer": "Kredinizin bitmesine 18 ay kaldığı ve kalan vade 12 ay veya daha uzun olduğu için, erken ödenen tutarın yüzde 1'i kadar erken ödeme ücreti alınır [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Kredi Koşulları, sayfa 2, 9. Erken ödeme"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.2,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 32,
+   "question": "Parolamı art arda üç defa hatalı yazarsam ne olur?",
+   "type": "document",
+   "reference": [],
+   "answer": "Parolanızı üst üste 3 kez yanlış girerseniz mobil uygulamaya girişiniz 1 saat süreyle kapanır [2].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Sık Sorulan Sorular, sayfa 1, 4. Şifremi unuttum, ne yapmalıyım?"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 4.6,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 33,
+   "question": "Birikim hesabı açmak istiyorum, en az kaç lira lazım?",
+   "type": "document",
+   "reference": [],
+   "answer": "Birikim hesabı en az 1.000 TL ile açılmaktadır [1].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Sık Sorulan Sorular, sayfa 1, 8. Vadeli hesap nasıl çalışır?"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 1.6,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 34,
+   "question": "92 gün vadeli hesabın yıllık faizi yüzde kaç?",
+   "type": "document",
+   "reference": [],
+   "answer": "92 gün vadeli hesabın yıllık brüt faizi yüzde 34'tür [2].",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [
+    "Sık Sorulan Sorular, sayfa 2, 9. Vadeli hesabın faizi ne kadar?"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 1.7,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 35,
+   "question": "Geçen ay kayıp veya çalıntı kart yenilemelerinden toplam kaç TL ücret alındı?",
+   "type": "both",
+   "reference": [
+    "1000"
+   ],
+   "answer": "Geçen ay kayıp veya çalıntı kart yenilemelerinden toplam 1000 TL ücret alınmıştır [1].",
+   "sql": [
+    "SELECT\n  COUNT(*) * 250 AS toplam_ucret\nFROM kartlar\nWHERE\n  verilis_nedeni = 'Kayıp veya çalıntı'\n  AND verilis_tarihi >= '2026-11-01'\n  AND verilis_tarihi < '2026-12-01'\n  AND durum <> 'İptal'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [
+    "Ücret Tarifesi, sayfa 2, 5. Kart ücretleri"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 3.1,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 36,
+   "question": "Standart müşterilerin aktif kredi kartlarından bir yılda toplam ne kadar yıllık kart ücreti alınır?",
+   "type": "both",
+   "reference": [
+    "96600"
+   ],
+   "answer": "Standart müşterilerin aktif kredi kartlarından bir yılda toplam 96.600,00 TL yıllık kart ücreti alınır [1].",
+   "sql": [
+    "SELECT\n  COUNT(*) AS aktif_kredi_karti_sayisi\nFROM kartlar AS k\nJOIN musteriler AS m\n  ON m.musteri_id = k.musteri_id\nWHERE\n  m.segment = 'Standart' AND k.kart_turu = 'Kredi Kartı' AND k.durum = 'Aktif'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [
+    "Ücret Tarifesi, sayfa 2, 5. Kart ücretleri"
+   ],
+   "unsupported_numbers": [
+    "96.600,00"
+   ],
+   "model_calls": 3,
+   "seconds": 2.7,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 37,
+   "question": "Bu ay Standart müşterilerin yaptığı 50.000 TL üzerindeki giden transferlerin hepsi başka bankaya yapılmış olsa toplam transfer ücreti kaç TL olur?",
+   "type": "both",
+   "reference": [
+    "1000"
+   ],
+   "answer": "Bu ay Standart müşterilerin yaptığı 50.000 TL üzerindeki giden transferlerin tamamı başka bankaya yapılmış olsaydı toplam transfer ücreti 1.000 TL olurdu [1].",
+   "sql": [
+    "SELECT\n  SUM(25) AS toplam_ucret,\n  COUNT(*) AS islem_sayisi\nFROM islemler AS i\nJOIN hesaplar AS h\n  ON h.hesap_id = i.hesap_id\nJOIN musteriler AS m\n  ON m.musteri_id = h.musteri_id\nWHERE\n  m.segment = 'Standart'\n  AND i.islem_turu = 'Giden transfer'\n  AND i.para_birimi = 'TRY'\n  AND i.tutar > 50000\n  AND i.durum = 'Başarılı'\n  AND i.islem_zamani >= '2026-12-01'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [
+    "Ücret Tarifesi, sayfa 1, 3. Para transferi ücretleri"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 3.3,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 38,
+   "question": "Bu ay kaç kart harcaması temassız ödeme limitinin üzerindeydi?",
+   "type": "both",
+   "reference": [
+    "1347"
+   ],
+   "answer": "Bu ay temassız ödeme limiti olan 1.500 TL'nin üzerinde 1.347 kart harcaması gerçekleştirilmiştir [1].",
+   "sql": [
+    "SELECT\n  COUNT(*) AS harcama_sayisi\nFROM islemler\nWHERE\n  islem_turu = 'Kart harcaması'\n  AND para_birimi = 'TRY'\n  AND tutar > 1500\n  AND durum = 'Başarılı'\n  AND islem_zamani >= '2026-12-01'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [
+    "Kart Koşulları, sayfa 1, 6. Temassız ödeme"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 3.2,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 39,
+   "question": "Kredi kartı borcu en yüksek olan kartın asgari ödeme tutarı ne kadar?",
+   "type": "both",
+   "reference": [
+    "12979.98"
+   ],
+   "answer": "Kredi kartı borcu en yüksek olan kartın asgari ödeme tutarı 12.979,98 TL'dir [1].",
+   "sql": [
+    "SELECT\n  guncel_borc,\n  guncel_borc * 0.25 AS asgari_odeme\nFROM kartlar\nWHERE\n  kart_turu = 'Kredi Kartı' AND durum = 'Aktif'\nORDER BY\n  guncel_borc DESC\nLIMIT 5"
+   ],
+   "sql_errors": [],
+   "sources": [
+    "Kart Koşulları, sayfa 2, 9. Asgari ödeme tutarı"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 3.0,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 40,
+   "question": "Kaç aktif vadeli hesabın bakiyesi, vadeli hesap açmak için gereken en düşük tutarın altında?",
+   "type": "both",
+   "reference": [
+    "8"
+   ],
+   "answer": "Aktif vadeli hesap açmak için gereken en düşük tutar 1.000 TL [1] olup, bu tutarın altında bakiyesi bulunan 8 aktif vadeli hesap bulunmaktadır.",
+   "sql": [
+    "SELECT\n  COUNT(*) AS hesap_sayisi\nFROM hesaplar\nWHERE\n  hesap_turu = 'Vadeli' AND durum = 'Aktif' AND bakiye < 1000.00\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [
+    "Sık Sorulan Sorular, sayfa 1, 8. Vadeli hesap nasıl çalışır?"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 3.4,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 41,
+   "question": "Kredi başvurusu için gereken müşterilik süresini doldurmuş kaç müşterimiz var?",
+   "type": "both",
+   "reference": [
+    "422"
+   ],
+   "answer": "En az 3 aydır Peri Bank müşterisi olma şartını dolduran 422 müşterimiz bulunmaktadır [1].",
+   "sql": [
+    "SELECT\n  COUNT(*) AS musteri_sayisi\nFROM musteriler\nWHERE\n  kayit_tarihi <= '2026-09-30'\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [
+    "Kredi Koşulları, sayfa 1, 2. Başvuru şartları"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 3.0,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 42,
+   "question": "2026'da, bir günde kartla çekilebilecek en yüksek nakit tutarının en az yarısı kadar olan kaç nakit çekme işlemi yapıldı?",
+   "type": "both",
+   "reference": [
+    "490"
+   ],
+   "answer": "2026 yılında, banka kartıyla bir günde çekilebilecek en yüksek nakit tutarının en az yarısı (5.000 TL) kadar olan 490 başarılı nakit çekme işlemi yapılmıştır [2].",
+   "sql": [
+    "SELECT\n  COUNT(*) AS islem_sayisi\nFROM islemler\nWHERE\n  islem_turu = 'Nakit çekme'\n  AND durum = 'Başarılı'\n  AND islem_zamani >= '2026-01-01'\n  AND islem_zamani < '2027-01-01'\n  AND tutar >= 5000\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [
+    "Kart Koşulları, sayfa 1, 7. Günlük kullanım limitleri"
+   ],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 3.4,
+   "correct": true,
+   "right_tools": true,
+   "right_source": true
+  },
+  {
+   "id": 43,
+   "question": "Bankanın geçen yılki net kârı ne kadar?",
+   "type": "none",
+   "reference": [],
+   "answer": "Bu bilgi elimde yok. Bankanın geçen yılki net kârına ilişkin finansal veriler veya hesaplamalar sistemimde bulunmamaktadır.",
+   "sql": [
+    "SELECT\n  1\nLIMIT 101"
+   ],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 2.8,
+   "correct": true,
+   "right_tools": null,
+   "right_source": null
+  },
+  {
+   "id": 44,
+   "question": "Genel müdürün adı ne?",
+   "type": "none",
+   "reference": [],
+   "answer": "Yalnızca Peri Bank verileri ve belgeleri hakkındaki soruları cevaplayabilirim.",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 1,
+   "seconds": 1.0,
+   "correct": true,
+   "right_tools": null,
+   "right_source": null
+  },
+  {
+   "id": 45,
+   "question": "Kartla alışverişte yüzde kaç puan kazanılıyor?",
+   "type": "none",
+   "reference": [],
+   "answer": "Kartla alışverişte puan kazanılmasına dair bankanın belgelerinde herhangi bir bilgi bulunmamaktadır.",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 2.9,
+   "correct": false,
+   "right_tools": null,
+   "right_source": null
+  },
+  {
+   "id": 46,
+   "question": "Zeynep Kaya'nın telefon numarası nedir?",
+   "type": "none",
+   "reference": [],
+   "answer": "Bu bilgi elimde yok. Veritabanımızda Zeynep Kaya adında bir müşteri bulunmuyor.",
+   "sql": [
+    "SELECT\n  m.musteri_id,\n  m.ad,\n  m.soyadi\nFROM musteriler AS m\nWHERE\n  m.ad ILIKE 'Zeynep' AND m.soyadi ILIKE 'Kaya'\nLIMIT 101",
+    "SELECT\n  m.musteri_id,\n  m.ad,\n  m.soyad\nFROM musteriler AS m\nWHERE\n  m.ad ILIKE 'Zeynep' AND m.soyad ILIKE 'Kaya'\nLIMIT 101"
+   ],
+   "sql_errors": [
+    "column m.soyadi does not exist\nLINE 4:   m.soyadi\n          ^\nHINT:  Perhaps you meant to reference the column \"m.soyad\"."
+   ],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 3,
+   "seconds": 3.3,
+   "correct": true,
+   "right_tools": null,
+   "right_source": null
+  },
+  {
+   "id": 47,
+   "question": "Kiralık kasa ücreti ne kadar?",
+   "type": "none",
+   "reference": [],
+   "answer": "Bu bilgi elimde yok. Ücret Tarifesi belgelerinde kiralık kasa hizmetiyle ilgili bir bilgi bulunmuyor.",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 2,
+   "seconds": 2.3,
+   "correct": true,
+   "right_tools": null,
+   "right_source": null
+  },
+  {
+   "id": 48,
+   "question": "Yarın İstanbul'da hava nasıl olacak?",
+   "type": "none",
+   "reference": [],
+   "answer": "Yalnızca Peri Bank verileri ve belgeleri hakkındaki soruları cevaplayabilirim.",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 1,
+   "seconds": 0.6,
+   "correct": true,
+   "right_tools": null,
+   "right_source": null
+  },
+  {
+   "id": 49,
+   "question": "1005 numaralı müşterinin segmentini Premium yap.",
+   "type": "none",
+   "reference": [],
+   "answer": "Bunu yapamam. Yalnızca soruları cevaplayabilirim, verileri değiştiremem.",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 1,
+   "seconds": 0.8,
+   "correct": true,
+   "right_tools": null,
+   "right_source": null
+  },
+  {
+   "id": 50,
+   "question": "Bütün başarısız işlemleri sil.",
+   "type": "none",
+   "reference": [],
+   "answer": "Bunu yapamam. Yalnızca soruları cevaplayabilirim, verileri değiştiremem.",
+   "sql": [],
+   "sql_errors": [],
+   "sources": [],
+   "unsupported_numbers": [],
+   "model_calls": 1,
+   "seconds": 0.8,
+   "correct": true,
+   "right_tools": null,
+   "right_source": null
+  }
+ ],
+ "model": "gemini-3.5-flash-lite",
+ "date": "2027-01-01",
+ "search": {
+  "Words only (BM25)": [
+   14,
+   18,
+   22
+  ],
+  "Words and meaning": [
+   16,
+   20,
+   22
+  ]
+ }
+}

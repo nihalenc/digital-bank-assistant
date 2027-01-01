@@ -1,0 +1,21 @@
+# LLM and configuration
+google-genai>=3.12,<4
+httpx2>=2,<3
+python-dotenv>=1.0,<2
+
+# Database and SQL tool: sqlglot parses generated SQL before it runs
+psycopg[binary]>=3.2,<4
+sqlglot>=26,<31
+
+# Document tool: PDF creation, PDF reading, search
+fpdf2>=2.8,<3
+pypdf>=5,<8
+numpy>=2,<3
+
+# Interface and charts
+streamlit>=1.50,<2
+pandas>=2.2,<4
+plotly>=6,<8
+
+# Tests
+pytest>=8,<10

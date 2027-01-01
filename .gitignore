@@ -1,0 +1,19 @@
+# Secrets: never commit these
+.env
+.streamlit/secrets.toml
+
+# Personal study notes
+docs/proje-anlatimi.html
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
