@@ -1,5 +1,7 @@
 # Digital Bank Assistant
 
+**[Open the live demo](https://digital-bank-assistant.streamlit.app/)**. It needs no setup or account. Questions are in Turkish, and the page has examples to click. The first answer can take about 20 seconds. If nobody has used the demo for 12 hours, the page shows a button to wake it up.
+
 An AI assistant that answers Turkish questions about a fictional digital bank. For each question it decides whether to query a PostgreSQL database, search the bank's PDF documents, or do both. Every answer shows the SQL that ran and the document pages it used.
 
 | Database question | Question that needs a document and the database |
@@ -95,6 +97,8 @@ All 22 answers that needed a document cited the right section, although searchin
 - The free Gemini plan limits requests, so the demo limits questions per visitor and per day. On this plan Google may use the requests to improve its products.
 
 ## Run it yourself
+
+You only need this to run the code on your own computer. The live demo already has its own database. Its password is not in this repository, so a local copy needs a database of its own; `create_database.py` fills it with the same data.
 
 Requires Python 3.11 or newer and a PostgreSQL 15+ database, for example a free [Neon](https://neon.com) project.
 
